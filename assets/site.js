@@ -1,3 +1,36 @@
+// The small script in the head sets the initial palette before first paint.
+const switcher = document.querySelector('.theme-switch');
+const themeButtons = switcher.querySelectorAll('button');
+
+function showTheme(mode) {
+    applyTheme(mode);
+    for (const button of themeButtons) {
+        button.setAttribute('aria-pressed', String(button.dataset.mode === document.documentElement.dataset.mode));
+    }
+}
+
+for (const button of themeButtons) {
+    button.addEventListener('click', () => {
+        const mode = button.dataset.mode;
+        showTheme(mode);
+        try {
+            if (mode === 'system') localStorage.removeItem(themeKey);
+            else localStorage.setItem(themeKey, mode);
+        } catch {
+            // The chosen theme still works on this page if storage is disabled.
+        }
+    });
+}
+
+showTheme(document.documentElement.dataset.mode);
+switcher.hidden = false;
+systemDark.addEventListener('change', () => {
+    if (document.documentElement.dataset.mode === 'system') applyTheme('system');
+});
+window.addEventListener('storage', event => {
+    if (event.key === themeKey || event.key === null) showTheme(event.newValue);
+});
+
 // Navigation enhances ordinary anchor links; all content is available without JS.
 const header = document.querySelector('.header');
 const sections = [...document.querySelectorAll('main > .page')];

@@ -3,6 +3,23 @@
  <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="light dark" name="color-scheme"/>
+  <script>
+   // Apply the stored choice before stylesheets load.
+    const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const themeKey = 'utoprey.theme';
+    function applyTheme(mode) {
+        const root = document.documentElement;
+        root.dataset.mode = mode === 'light' || mode === 'dark' ? mode : 'system';
+        root.dataset.theme = root.dataset.mode === 'system'
+            ? (systemDark.matches ? 'dark' : 'light') : root.dataset.mode;
+    }
+    try {
+        applyTheme(localStorage.getItem(themeKey));
+    } catch {
+        applyTheme('system');
+    }
+  </script>
   <!-- Essential SEO Meta Tags -->
   <title>
    Екатерина Антипушина — NeuroAI и Embodied AI
@@ -132,7 +149,7 @@
 }
   </script>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Caveat:wght@600&amp;display=swap" rel="stylesheet"/>
-  <link href="/assets/site.css?v=2026-12-31-mip" rel="stylesheet"/>
+  <link href="/assets/site.css?v=2026-12-31-theme" rel="stylesheet"/>
   <link href="https://utoprey.github.io/" hreflang="en" rel="alternate"/>
   <link href="https://utoprey.github.io/ru/" hreflang="ru" rel="alternate"/>
   <link href="https://utoprey.github.io/" hreflang="x-default" rel="alternate"/>
@@ -173,13 +190,39 @@
       </a>
      </li>
     </ul>
-    <div aria-label="Язык" class="language-switch">
-     <a href="/" hreflang="en" lang="en">
-      EN
-     </a>
-     <a aria-current="page" href="/ru/" hreflang="ru" lang="ru">
-      RU
-     </a>
+    <div class="preferences">
+     <div aria-label="Тема оформления" class="theme-switch" hidden="" role="group">
+      <button aria-label="Светлая тема" data-mode="light" title="Светлая тема" type="button">
+       <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4">
+        </circle>
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42">
+        </path>
+       </svg>
+      </button>
+      <button aria-label="Тёмная тема" data-mode="dark" title="Тёмная тема" type="button">
+       <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+        <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z">
+        </path>
+       </svg>
+      </button>
+      <button aria-label="Как в системе" data-mode="system" title="Как в системе" type="button">
+       <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+        <rect height="13" rx="2" width="20" x="2" y="4">
+        </rect>
+        <path d="M8 21h8m-4-4v4">
+        </path>
+       </svg>
+      </button>
+     </div>
+     <div aria-label="Язык" class="language-switch">
+      <a href="/" hreflang="en" lang="en">
+       EN
+      </a>
+      <a aria-current="page" href="/ru/" hreflang="ru" lang="ru">
+       RU
+      </a>
+     </div>
     </div>
    </nav>
   </header>
@@ -1189,7 +1232,7 @@
     Профиль обновлён 31.12.2026
    </p>
   </footer>
-  <script defer="True" src="/assets/site.js?v=2026-12-31-mip">
+  <script defer="True" src="/assets/site.js?v=2026-12-31-theme">
   </script>
  </body>
 </html>

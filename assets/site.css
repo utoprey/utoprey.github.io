@@ -1,5 +1,9 @@
 /* Quiet plum ink and lilac traces frame the original sepia portrait. */
 :root {
+    color-scheme: light;
+    --paper: #fffdff;
+    --selection: #e0d1ff;
+    --outline: #a895cb;
     --ink: #301e38;
     --muted: #62596b;
     --accent: #6143a5;
@@ -8,19 +12,33 @@
     --line: #e8e2ed;
     --top: 6rem;
 }
+@media screen {
+    :root[data-theme="dark"] {
+        color-scheme: dark;
+        --paper: #191622;
+        --selection: #583f79;
+        --outline: #89799f;
+        --ink: #f7f1ff;
+        --muted: #c4bbd3;
+        --accent: #cbb2ff;
+        --lilac: #2c253c;
+        --rose: #ffacce;
+        --line: #453b55;
+    }
+}
 * { box-sizing: border-box }
 body, h1, h2, h3, h4, h5, p, ul, figure { margin: 0 }
 html { scroll-padding-top: var(--top) }
 body {
     color: var(--ink);
-    background: #fffdff;
+    background: var(--paper);
     font: 500 1rem/1.65 Manrope, system-ui, sans-serif;
     overflow-wrap: anywhere;
 }
 a { color: var(--accent); text-underline-offset: .22em; text-decoration-thickness: 1px }
 a:hover { color: var(--rose) }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
-::selection { background: #e0d1ff }
+::selection { background: var(--selection) }
 img { display: block; max-width: 100%; height: auto }
 h1, h2, h3, h4, h5 { line-height: 1.24; text-wrap: balance; letter-spacing: -.03em }
 h2 { font-size: clamp(2rem,4vw,2.85rem); font-weight: 800 }
@@ -30,13 +48,13 @@ h4, h5 { font-size: 1.2rem }
     width: min(89%, 69rem);
     margin-inline: auto;
 }
-.skip-link { position: fixed; top: -10rem; left: 1rem; padding: 1rem; background: white; z-index: 20 }
+.skip-link { position: fixed; top: -10rem; left: 1rem; padding: 1rem; background: var(--paper); z-index: 20 }
 .skip-link:focus { top: 1rem }
 .header {
     position: sticky;
     top: 0;
     z-index: 10;
-    background: #fffdfffa;
+    background: var(--paper);
     border-bottom: 1px solid var(--line);
 }
 .scroll-progress {
@@ -71,10 +89,28 @@ h4, h5 { font-size: 1.2rem }
     text-decoration: underline 2px;
     text-underline-offset: .5em;
 }
+.preferences, .theme-switch:not([hidden]) { display: flex; align-items: center }
+.preferences { gap: .75rem }
+.theme-switch { background: var(--lilac); padding: 3px; border-radius: 2rem }
+.theme-switch button {
+    display: grid;
+    place-items: center;
+    width: 2.15rem;
+    height: 2.15rem;
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    padding: 0;
+    color: var(--muted);
+}
+.theme-switch button[aria-pressed="true"] { color: var(--paper); background: var(--accent) }
+.theme-switch button:hover { color: var(--paper); background: var(--ink) }
+.theme-switch svg { width: 1.18rem; height: 1.18rem }
 .language-switch { gap: 0; border-radius: 2rem; background: var(--lilac); padding: 3px }
 .language-switch a { padding: .38rem .74rem; border-radius: 2rem; font-size: .83rem }
-.language-switch [aria-current], .primary { color: white; background: var(--accent) }
-.language-switch a:hover, .primary:hover { color: white; background: var(--ink) }
+.language-switch [aria-current], .primary { color: var(--paper); background: var(--accent) }
+.language-switch a:hover, .primary:hover { color: var(--paper); background: var(--ink) }
 
 /* The portrait and the text share the first row. The papers span both columns. */
 .home-content {
@@ -108,7 +144,7 @@ h4, h5 { font-size: 1.2rem }
     border-radius: 2rem;
     border: 1px solid transparent;
 }
-.cv { gap: .4rem; border-color: #bfb2db }
+.cv { gap: .4rem; border-color: var(--outline) }
 .cv span { font-size: .72em; letter-spacing: .03em }
 .cv:hover, .social-link:hover { background: var(--lilac); color: var(--accent) }
 .social-links { gap: .12rem }
@@ -122,14 +158,14 @@ h4, h5 { font-size: 1.2rem }
     aspect-ratio: 1;
     background: url(traces.svg) center/100% auto no-repeat;
 }
-.portrait img { width: 77%; border-radius: 50%; outline: 6px solid #fffdff }
+.portrait img { width: 77%; border-radius: 50%; outline: 6px solid var(--paper) }
 .portrait::before {
     content: "";
     position: absolute;
     inset: 9% 9% 11% 11%;
     z-index: -1;
     border-radius: 50%;
-    border: 1px solid #bfaddd;
+    border: 1px solid var(--outline);
     box-shadow: .6rem -.48rem 0 var(--lilac);
 }
 .home-awards {
@@ -213,13 +249,21 @@ summary { color: var(--accent); cursor: pointer; font-weight: 700; width: fit-co
     .social-link { width: 2.45rem }
     .actions { gap: .5rem }
 }
-@media (max-width: 45rem) {
+@media (max-width: 53rem) {
     :root { --top: 7rem }
     .nav-container { padding-block: .2rem; gap: 0 }
     .signature { font-size: 1.86rem; padding-block: .38rem }
     .nav-menu { order: 3; width: 100%; justify-content: space-between; gap: 0 }
     .nav-menu a { font-size: clamp(.74rem,3.55vw,.92rem); padding-block: .56rem }
-    .language-switch a { padding-block: .23rem }
+    .language-switch a { padding-block: .36rem }
+}
+@media (max-width: 23rem) {
+    .preferences { gap: .35rem }
+    .theme-switch button { width: 2rem; height: 2rem }
+    .language-switch a { padding: .3rem .55rem }
+    .signature { font-size: 1.6rem }
+}
+@media (max-width: 45rem) {
     .home-content { display: block; position: relative; padding-block: 2.4rem }
     .home-title { font-size: min(9vw,3.8rem) }
     .name-variant { font-size: clamp(.83rem,3.4vw,1.05rem) }
