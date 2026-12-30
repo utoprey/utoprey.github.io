@@ -101,10 +101,15 @@ def render_research(s, lang):
     awarded = [row for row in DATA['publications'] if row.get('award') and row.get('show_on_site', True)]
     if awarded:
         label = 'Selected team awards' if lang == 'en' else 'Награды командных работ'
-        highlights = fragment(f'<div class="home-awards" aria-label="{label}">' + ''.join(
-            a(f'#paper-{row["id"]}', row['award'][lang], 'home-award') for row in awarded
-        ) + '</div>')
-        s.select_one('.home-affiliation').insert_after(highlights)
+        highlights = fragment(f'<div class="home-awards" role="group" aria-label="{label}"></div>').div
+        for row in awarded:
+            title = row.get('highlight', {}).get(lang, row['title'])
+            image = (f'<img src="{escape(row["image"])}" width="{row["image_width"]}" '
+                     f'height="{row["image_height"]}" alt="">' if row.get('image') else '')
+            highlights.append(fragment(f'<a href="#paper-{row["id"]}" class="home-award">{image}'
+                                       f'<span><strong>{escape(row["award"][lang])}</strong>'
+                                       f'{escape(title)}</span></a>'))
+        s.select_one('.home-content').append(highlights)
     papers = s.select_one('#research-papers')
     papers['class'] = ['research-section', 'research-list']
     papers.clear()
@@ -169,6 +174,7 @@ def render_research(s, lang):
     render_writing(s, lang)
     s.select_one('.research-nav-btn[href="#research-talks"]').string = 'Talks' if lang == 'en' else 'Доклады'
     s.select_one('link[rel="stylesheet"][href^="/assets/site.css"]')['href'] = '/assets/site.css?v=' + DATA.get('assets_version', DATA['page_updated'])
+    s.select_one('script[src^="/assets/site.js"]')['src'] = '/assets/site.js?v=' + DATA.get('assets_version', DATA['page_updated'])
     schema_node = s.find('script', type='application/ld+json')
     schema = json.loads(schema_node.string)
     schema['dateModified'] = page_updated()

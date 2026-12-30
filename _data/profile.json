@@ -4,22 +4,22 @@
     {
       "id": "postech",
       "title": {
-        "en": "Visiting Researcher",
-        "ru": "Исследовательская стажировка"
+        "en": "Machine Learning Researcher",
+        "ru": "Исследовательница в области машинного обучения"
       },
       "company": {
-        "en": "Medical Information Processing Lab (MIP), POSTECH",
-        "ru": "Medical Information Processing Lab (MIP), POSTECH"
+        "en": "Medical Information Processing Lab, Pohang University of Science and Technology (POSTECH)",
+        "ru": "Medical Information Processing Lab, Pohang University of Science and Technology (POSTECH)"
       },
       "period": {
         "en": "September 2026 – present",
         "ru": "Сентябрь 2026 — настоящее время"
       },
       "description": {
-        "en": "Research visit in Professor Won Hwa Kim’s lab, as part of the ML/CV team. Working on machine learning for biomedical data and neural signals, with methodological exchange and research collaboration.",
-        "ru": "Исследовательская стажировка в лаборатории профессора Won Hwa Kim, в команде ML/CV. Работаю над методами машинного обучения для биомедицинских данных и нейросигналов в сотрудничестве с принимающей группой."
+        "en": "I conduct visiting research in the MIP Lab under the supervision of Prof. Won Hwa Kim. I study foundation models and self-supervised representation learning, multimodal deep learning and cross-modal translation, and neural data compression with learned entropy models.",
+        "ru": "Прохожу исследовательскую стажировку в MIP Lab под руководством профессора Won Hwa Kim. Изучаю фундаментальные модели и обучение представлений с самосупервизией, мультимодальное глубокое обучение и преобразование данных из одной модальности в другую. Работаю над сжатием нейроданных с помощью обучаемых энтропийных моделей."
       },
-      "url": "https://mip.postech.ac.kr/members/",
+      "url": "https://mip.postech.ac.kr/",
       "kind": "work"
     },
     {
@@ -175,8 +175,8 @@
         "ru": "Embodied AI · Пространственный интеллект"
       },
       "description": {
-        "en": "Developing LLM agents and computer vision systems for 3D scene understanding in a joint project with Huawei. Combining vision-language models, scene graphs and geometry to locate objects from natural-language queries. Building retrieval-augmented (RAG) and tool-calling workflows, multi-step answer verification, and automated evaluation of visual grounding and spatial reasoning.",
-        "ru": "Разрабатываю LLM-агентов и системы компьютерного зрения (Computer Vision) для понимания 3D-сцен в совместном проекте с Huawei. Объединяю визуально-языковые модели, графы сцен и геометрию для поиска объектов по текстовым запросам. Реализую RAG, вызов инструментов, многошаговую проверку ответов и автоматическую оценку локализации объектов и пространственного рассуждения."
+        "en": "How can an agent find an object from a description of its surroundings? I combine vision-language models with scene graphs and 3D geometry to locate objects and verify the answers.",
+        "ru": "Как найти объект по описанию того, что находится рядом? Для поиска объектов и проверки ответов агента я объединяю визуально-языковые модели, графы сцен и трёхмерную геометрию."
       },
       "tags": [
         "Vision-Language Models",
@@ -200,18 +200,18 @@
         "ru": "NeuroAI · ЭЭГ и фМРТ"
       },
       "description": {
-        "en": "Developed tokenization and pretraining methods for EEG and fMRI using Transformer/ViT architectures, BSQ and VQ-VAE representations, and masked modeling. Evaluated transfer across subjects and recording configurations with controls for data leakage.",
-        "ru": "Разрабатывала токенизацию и предобучение моделей ЭЭГ и фМРТ: Transformer/ViT, дискретные представления BSQ и VQ-VAE, обучение с маскированием. Оценивала перенос между испытуемыми и схемами регистрации с контролем утечек данных."
+        "en": "I developed methods for tokenizing EEG and fMRI signals and pretraining Transformers on masked data. I tested how well the models transfer to new participants and recording setups while controlling for data leakage.",
+        "ru": "Я разрабатывала методы токенизации ЭЭГ и фМРТ и предобучала трансформеры на данных с маскированием. Проверяла, как модели работают на новых участниках и при смене схемы регистрации, контролируя утечки данных."
       },
       "tags": [
         "Transformers",
         "Masked Modeling",
         "EEG / fMRI"
       ],
-      "url": "",
+      "url": "#talk-neurotalk",
       "link": {
-        "en": "Project details",
-        "ru": "Подробнее"
+        "en": "Talk on brain encoders",
+        "ru": "Доклад о моделях нейросигналов"
       }
     },
     {
@@ -389,6 +389,10 @@
       "award": {
         "en": "2nd place · CMRSeg 2026",
         "ru": "2-е место · CMRSeg 2026"
+      },
+      "highlight": {
+        "en": "Multi-view cardiac MRI",
+        "ru": "Анализ МРТ сердца в нескольких проекциях"
       }
     },
     {
@@ -427,6 +431,10 @@
       "award": {
         "en": "3rd place · SynthOCT 2026",
         "ru": "3-е место · SynthOCT 2026"
+      },
+      "highlight": {
+        "en": "Inverse OCT phantom generation",
+        "ru": "Восстановление фантомов по данным ОКТ"
       }
     },
     {
@@ -662,8 +670,8 @@
       "image": "/img/ods_talk.png"
     }
   ],
-  "page_updated": "2026-10-16",
-  "assets_version": "2026-10-16-writing",
+  "page_updated": "2026-12-31",
+  "assets_version": "2026-12-31-mip",
   "writing": [
     {
       "id": "deepschool",

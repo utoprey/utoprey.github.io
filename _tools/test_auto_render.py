@@ -36,7 +36,13 @@ class AutoRenderTest(unittest.TestCase):
                 build.render_pages()
                 for lang, file in [('en', 'index.html'), ('ru', 'ru/index.html')]:
                     s = BeautifulSoup((root / file).read_text(), 'html.parser')
-                    self.assertEqual(len(s.select('.publication-item')), 8)
+                    self.assertEqual(len(s.select('.publication-item')), sum(
+                        row.get('show_on_site', True) for row in data['publications']))
+                    for award in s.select('.home-award'):
+                        paper = s.select_one(award['href'])
+                        self.assertEqual(paper.select_one('img')['src'], award.img['src'])
+                        self.assertEqual(paper.select_one('.pub-award').text.strip(), award.strong.text.strip())
+                    self.assertEqual(len(s.select('.home-award')), len(s.select('.pub-award')))
                     self.assertEqual(len(s.select('.auto-publication')), 1)
                     self.assertEqual(len(s.select('.auto-projects .project-card')), 1)
                     self.assertFalse(s.select('.auto-projects script, .auto-projects img, .auto-publications img'))
